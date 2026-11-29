@@ -1,4 +1,51 @@
-# 벽자리
+# Byeokjari (벽자리)
+
+**Live:** [byeokjari.vercel.app](https://byeokjari.vercel.app) · [English](#english) · [한국어](#한국어)
+
+<a id="english"></a>
+
+## English
+
+Byeokjari ("a spot on the wall") is a campus advertising service built for a school hackathon at Korean Minjok Leadership Academy (KMLA). Students and clubs book poster slots on school bulletin boards, and we print, post, and remove the posters for them. Each poster gets a QR code that tracks scans. We also post ads on the school's online boards for them. All profits after the hackathon go to the school through the student council.
+
+### Features
+
+- **Campus map**: a 2D map built from OpenStreetMap data, with an optional 3D view (React Three Fiber, loaded only when you turn it on). It shows each ad zone and which slots are free each week.
+- **Slot booking**: book slots by week on a grid. You can also pick a package (1 premium + 2 standard slots, spread across zones), online-only posting, or a monthly subscription.
+- **Dorm ads**: dorm room doors and wardrobes. A slot can only be sold when that floor is approved and every resident has given consent. This rule is checked in one shared function (`lib/dorm.ts`) and again by a database trigger.
+- **Payments**: fixed-price Groble checkout links. A signed webhook (HMAC-SHA256, ±5 min timestamp window, duplicate events ignored) marks an order as paid automatically when the amount matches.
+- **QR tracking**: `/q/[code]` logs each scan, then redirects to the advertiser's link.
+- **Admin dashboard**: manage orders, zones, dorm floors and consents, leads, printable install sheets, and QR PNG downloads. There is also a demo mode for live presentations; demo orders are left out of revenue totals.
+
+### Tech stack
+
+Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · Supabase (Postgres + Storage, with all writes done on the server using the service role) · three.js / @react-three/fiber · Vercel
+
+### Run locally
+
+```bash
+npm install
+cp .env.example .env.local   # fill in Supabase keys, ADMIN_PASSWORD, Groble links
+npm run dev                  # http://localhost:3000
+```
+
+To set up the database, run `supabase/schema.sql` in the Supabase SQL editor, then run the files in `supabase/migrations/` in order (002 → 005). Every script is safe to run again. The Korean section below has the full list of environment variables, the operating workflow, and the design assumptions.
+
+### Project layout
+
+```
+app/          pages, server actions, QR redirect, Groble webhook, admin
+components/   map (2D/3D), header/footer, shared UI
+lib/          pricing (single source of truth), week math (KST), dorm rules, Supabase clients
+data/         3D building footprints, aerial pins
+supabase/     schema + migrations
+```
+
+---
+
+<a id="한국어"></a>
+
+## 한국어
 
 교내 오프라인 광고 구역(포스터 인쇄·부착·철거·QR 리포트)과 교내 온라인 게시판(먹사팔·광고 게시판) 게시 대행 서비스.
 해커톤 종료 후 수익 전액은 학생회를 통해 학교에 기부합니다.
