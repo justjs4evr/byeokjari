@@ -1,26 +1,82 @@
 @import "tailwindcss";
 
+@theme {
+  --color-accent: #ff5a1f;
+  --color-accent-dark: #e04608;
+  --color-accent-soft: #ffe9df;
+  --color-ink: #16130f;
+  --color-ink-2: #3a352e;
+  --color-muted: #6f685e;
+  --color-paper: #f7f4ee;
+  --color-paper-2: #efeadf;
+  --color-line: #e2dbcd;
+  --color-ok: #1f8a4c;
+  --color-danger: #c8321e;
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  word-break: keep-all;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: white;
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8;
+  }
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-[15px] font-bold transition
+      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent
+      disabled:cursor-not-allowed disabled:opacity-45;
+  }
+  .btn-primary {
+    @apply bg-accent text-white hover:bg-accent-dark active:translate-y-px;
+  }
+  .btn-ink {
+    @apply bg-ink text-paper hover:bg-ink-2 active:translate-y-px;
+  }
+  .btn-ghost {
+    @apply border border-ink/15 bg-white text-ink hover:border-ink hover:bg-paper-2;
+  }
+  .btn-sm {
+    @apply px-3 py-2 text-sm;
+  }
+  .link {
+    @apply font-semibold underline decoration-accent decoration-2 underline-offset-4 hover:text-accent focus-visible:outline-2 focus-visible:outline-accent rounded-sm;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-white;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-bold text-ink;
+  }
+  .input {
+    @apply w-full rounded-lg border border-line bg-white px-3.5 py-3 text-[15px] text-ink placeholder:text-muted/70
+      transition hover:border-ink/40 focus:border-ink focus:outline-none focus:ring-2 focus:ring-accent/30
+      aria-invalid:border-danger;
+  }
+  .eyebrow {
+    @apply text-xs font-extrabold uppercase tracking-[0.18em] text-accent;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold;
+  }
 }
